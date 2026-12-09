@@ -16,7 +16,7 @@ const {
   clampLength,
   generatePassword,
   entropyBits,
-  strengthLabel
+  strengthLabel,
 } = Core;
 
 // ==========================================
@@ -59,10 +59,26 @@ test("length bounds are 8 and 64", () => {
 const ALL = { lower: true, upper: true, digits: true, symbols: true };
 
 test("buildSets returns selected sets in fixed order", () => {
-  assert.deepEqual(buildSets(ALL, false), [SETS.lower, SETS.upper, SETS.digits, SETS.symbols]);
-  assert.deepEqual(buildSets({ lower: false, upper: true, digits: false, symbols: true }, false),
-    [SETS.upper, SETS.symbols]);
-  assert.deepEqual(buildSets({ lower: false, upper: false, digits: false, symbols: false }, false), []);
+  assert.deepEqual(buildSets(ALL, false), [
+    SETS.lower,
+    SETS.upper,
+    SETS.digits,
+    SETS.symbols,
+  ]);
+  assert.deepEqual(
+    buildSets(
+      { lower: false, upper: true, digits: false, symbols: true },
+      false,
+    ),
+    [SETS.upper, SETS.symbols],
+  );
+  assert.deepEqual(
+    buildSets(
+      { lower: false, upper: false, digits: false, symbols: false },
+      false,
+    ),
+    [],
+  );
 });
 
 test("buildSets with exclusion removes exactly the ambiguous characters", () => {
@@ -71,7 +87,7 @@ test("buildSets with exclusion removes exactly the ambiguous characters", () => 
     "abcdefghijkmnopqrstuvwxyz", // l を除いた 25 文字
     "ABCDEFGHJKLMNPQRSTUVWXYZ", // I, O を除いた 24 文字
     "23456789", // 0, 1 を除いた 8 文字
-    "!@#$%^&*()-_=+[]{};:,.<>?/" // | を除いた 26 文字
+    "!@#$%^&*()-_=+[]{};:,.<>?/", // | を除いた 26 文字
   ]);
   for (const s of sets) {
     for (const c of AMBIGUOUS) assert.ok(!s.includes(c), c);
@@ -145,7 +161,10 @@ test("shuffle keeps the same multiset of elements", () => {
   const base = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   for (let i = 0; i < 200; i++) {
     const arr = shuffle([...base]);
-    assert.deepEqual([...arr].sort((a, b) => a - b), base);
+    assert.deepEqual(
+      [...arr].sort((a, b) => a - b),
+      base,
+    );
   }
 });
 
@@ -169,13 +188,19 @@ test("every selected set contributes at least one character", () => {
   for (let i = 0; i < 1000; i++) {
     const pw = generatePassword(8, sets); // 最も短い長さでも保証される
     for (const set of sets) {
-      assert.ok([...pw].some((c) => set.includes(c)), pw);
+      assert.ok(
+        [...pw].some((c) => set.includes(c)),
+        pw,
+      );
     }
   }
 });
 
 test("single-set generation uses only that set", () => {
-  const sets = buildSets({ lower: false, upper: false, digits: true, symbols: false }, false);
+  const sets = buildSets(
+    { lower: false, upper: false, digits: true, symbols: false },
+    false,
+  );
   for (let i = 0; i < 300; i++) {
     assert.match(generatePassword(16, sets), /^[0-9]{16}$/);
   }

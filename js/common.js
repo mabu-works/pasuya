@@ -24,15 +24,24 @@
     }
     var current = root.getAttribute("data-theme");
     if (current !== "light" && current !== "dark") {
-      try { current = localStorage.getItem(THEME_KEY); } catch (e) { current = null; }
+      try {
+        current = localStorage.getItem(THEME_KEY);
+      } catch (e) {
+        current = null;
+      }
     }
     apply(current === "light" ? "light" : "dark");
     var btn = document.getElementById("themeToggle");
     if (btn && btn.addEventListener) {
       btn.addEventListener("click", function () {
-        var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        var next =
+          root.getAttribute("data-theme") === "light" ? "dark" : "light";
         apply(next);
-        try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* 保存できなくても切り替え自体は有効 */ }
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (e) {
+          /* 保存できなくても切り替え自体は有効 */
+        }
       });
     }
   }

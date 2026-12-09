@@ -31,9 +31,9 @@ function selectedSets() {
       lower: setLower.checked,
       upper: setUpper.checked,
       digits: setDigits.checked,
-      symbols: setSymbols.checked
+      symbols: setSymbols.checked,
     },
-    excludeAmbiguous.checked
+    excludeAmbiguous.checked,
   );
 }
 
@@ -76,7 +76,13 @@ function generate() {
   const poolSize = sets.join("").length;
   const bits = Core.entropyBits(length, poolSize);
   entropyValue.textContent = bits + " ビット";
-  entropyNote.textContent = "プール " + poolSize + " 文字 × " + length + " 文字 " + Core.strengthLabel(bits);
+  entropyNote.textContent =
+    "プール " +
+    poolSize +
+    " 文字 × " +
+    length +
+    " 文字 " +
+    Core.strengthLabel(bits);
 
   const count = Number.parseInt(countSelect.value, 10) || 5;
   resultList.innerHTML = "";
@@ -99,7 +105,9 @@ function generate() {
         await navigator.clipboard.writeText(pw);
         copyMsg.textContent = "コピーしました。";
         btn.textContent = "コピー済み";
-        setTimeout(() => { btn.textContent = "コピー"; }, 1600);
+        setTimeout(() => {
+          btn.textContent = "コピー";
+        }, 1600);
       } catch (e) {
         // 📋 クリップボード API が使えない環境ではパスワード自体を選択状態にする
         const range = document.createRange();
@@ -107,7 +115,8 @@ function generate() {
         const sel = window.getSelection();
         sel.removeAllRanges();
         sel.addRange(range);
-        copyMsg.textContent = "コピーできませんでした。選択状態にしたので手動でコピーしてください。";
+        copyMsg.textContent =
+          "コピーできませんでした。選択状態にしたので手動でコピーしてください。";
       }
     });
 
@@ -120,10 +129,25 @@ function generate() {
 // ==========================================
 // 🖱️ イベント
 // ==========================================
-lengthRange.addEventListener("input", () => { syncLength(lengthRange); generate(); });
-lengthNumber.addEventListener("input", () => { syncLength(lengthNumber); });
-lengthNumber.addEventListener("change", () => { syncLength(lengthNumber); generate(); });
-[setLower, setUpper, setDigits, setSymbols, excludeAmbiguous, countSelect].forEach((el) => {
+lengthRange.addEventListener("input", () => {
+  syncLength(lengthRange);
+  generate();
+});
+lengthNumber.addEventListener("input", () => {
+  syncLength(lengthNumber);
+});
+lengthNumber.addEventListener("change", () => {
+  syncLength(lengthNumber);
+  generate();
+});
+[
+  setLower,
+  setUpper,
+  setDigits,
+  setSymbols,
+  excludeAmbiguous,
+  countSelect,
+].forEach((el) => {
   el.addEventListener("change", generate);
 });
 generateBtn.addEventListener("click", generate);

@@ -5,10 +5,12 @@
 ## 構成
 
 - Web 版: 素の HTML / CSS / JavaScript（ビルドなし、外部リソース不使用）＋ PWA
-  - `index.html` / `style.css` — 画面とスタイル（CSS はデザイントークン→ベース→レイアウト→コンポーネント→ページ固有の層構成）
+  - `index.html` — ページ本体
+  - `css/style.css` — スタイル（デザイントークン→ベース→レイアウト→コンポーネント→ページ固有の層構成）
   - `js/password-core.js` — DOM に依存しない生成ロジック（文字セット・乱数・生成・エントロピー）
-  - `app.js` — 生成 UI の DOM 配線
-  - `common.js` — 共通土台（テーマ切り替え・フッター年表示・Service Worker 登録）
+  - `js/app.js` — 生成 UI の DOM 配線
+  - `js/common.js` — 共通土台（テーマ切り替え・フッター年表示・Service Worker 登録）
+  - `sw.js` は Service Worker のスコープをサイト全体にするためルートに置く
   - `sw.js` / `manifest.webmanifest` / `icons/` — PWA
 - Windows 版: `windows/`（.NET 8 / WinForms、単一ファイル `Program.cs`）
 - テスト: `tests/password-core.test.js`（Node 標準のテストランナー、依存なし）
@@ -46,7 +48,7 @@
 ### PWA
 
 - manifest：名前「ぱすや｜パスワード生成」、短縮名「ぱすや」、背景色・テーマ色 `#0a0f1c`、`display: standalone`、`start_url: ./index.html`、アイコン 192 / 512。
-- Service Worker：殻（`./`、`index.html`、`style.css`、`js/password-core.js`、`app.js`、`common.js`、`manifest.webmanifest`、アイコン2点）をインストール時にキャッシュし、同一オリジンの GET はキャッシュ優先（なければ取得してキャッシュに追加）。有効化時に旧キャッシュを削除する。キャッシュ名は `pasuya-v2`。
+- Service Worker：殻（`./`、`index.html`、`css/style.css`、`js/password-core.js`、`js/app.js`、`js/common.js`、`manifest.webmanifest`、アイコン2点）をインストール時にキャッシュし、同一オリジンの GET はキャッシュ優先（なければ取得してキャッシュに追加）。有効化時に旧キャッシュを削除する。キャッシュ名は `pasuya-v3`。
 
 ## パリティ一覧（旧実装との対応）
 
@@ -72,7 +74,7 @@
 4. **Windows 版 exe を GitHub Release に添付しない。** 全リポジトリ統一の「Release はノートのみ」方針に合わせ、README の案内をビルド手順（`windows/build.bat` / `build.sh`）に変更した。
 5. **テストと CI を追加した。** 旧リポジトリにはテストがなかった。文字セットの内容、棄却サンプリング、生成の不変条件（長さ・プール内文字・各文字種の含有・除外文字の不在）、エントロピーとラベルの境界をテストで固定した。CI は旧来の構文チェック・JSON 検証・index.html 存在確認に、`workflow_dispatch` と単体テストのステップを追加した。
 6. **開発手順を統一した（2026-11-28）。** Issue → ブランチ → PR → CI → Rebase and merge の統一フローを採用し、テンプレートと CONTRIBUTING.md を配置した。
-7. **HTML / CSS / JS を基礎から再設計した（2026-12-09、v1.1.0）。** セマンティック HTML（header / nav / main / section / footer、skip link）に組み直し、CSS は層構成で書き直し、テーマ切り替え等の共通処理を `common.js` に集約した（テーマアイコンは絵文字から SVG へ変更）。ライトテーマで文字色に使うアクセントを濃くし、両テーマでコントラスト 4.5:1 以上を確保した。SW キャッシュ名は `pasuya-v2` に更新。機能・文言・生成仕様は不変。2026-12-02 の Next.js 移行実験（未公開）は `feat/nextjs-migration` ブランチのコミット `fe310ce` に保全し、採用しない。
+7. **HTML / CSS / JS を基礎から再設計した（2026-12-09、v1.1.0。構造整理は v1.1.1）。** セマンティック HTML（header / nav / main / section / footer、skip link）に組み直し、CSS は層構成で書き直し、テーマ切り替え等の共通処理を `common.js` に集約した（テーマアイコンは絵文字から SVG へ変更）。ライトテーマで文字色に使うアクセントを濃くし、両テーマでコントラスト 4.5:1 以上を確保した。SW キャッシュ名は `pasuya-v2` に更新。機能・文言・生成仕様は不変。2026-12-02 の Next.js 移行実験（未公開）は `feat/nextjs-migration` ブランチのコミット `fe310ce` に保全し、採用しない。
 8. **README のテーマ説明を実態に合わせた。** 旧 README の「ダークモード対応（prefers-color-scheme）」は実装（手動トグル＋`data-theme`）と合っていなかったため、「テーマ切り替え（ダーク／ライト）」と記載した。挙動自体は変更していない。
 
 ### 落としたもの

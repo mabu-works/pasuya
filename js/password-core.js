@@ -8,7 +8,7 @@ const SETS = {
   lower: "abcdefghijklmnopqrstuvwxyz",
   upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
   digits: "0123456789",
-  symbols: "!@#$%^&*()-_=+[]{}|;:,.<>?/"
+  symbols: "!@#$%^&*()-_=+[]{}|;:,.<>?/",
 };
 
 // 🔤 紛らわしい文字（除外オプション ON のとき各セットから取り除く）
@@ -79,7 +79,12 @@ function buildSets(selection, excludeAmbiguous) {
   if (selection.symbols) raw.push(SETS.symbols);
   if (!excludeAmbiguous) return raw;
   return raw
-    .map((s) => s.split("").filter((c) => !AMBIGUOUS.includes(c)).join(""))
+    .map((s) =>
+      s
+        .split("")
+        .filter((c) => !AMBIGUOUS.includes(c))
+        .join(""),
+    )
     .filter((s) => s.length > 0);
 }
 
@@ -140,7 +145,7 @@ const PasswordCore = {
   clampLength,
   generatePassword,
   entropyBits,
-  strengthLabel
+  strengthLabel,
 };
 
 if (typeof module !== "undefined" && module.exports) {
