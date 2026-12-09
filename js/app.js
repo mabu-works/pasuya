@@ -158,4 +158,4 @@ generateBtn.addEventListener("click", generate);
 syncLength(lengthRange);
 generate();
 
-// テーマ切り替え・Service Worker 登録は common.js が担う
+// 🧩 テーマ切り替え・Service Worker 登録は common.js が担う

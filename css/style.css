@@ -1,10 +1,10 @@
 /* ============================================================
-   ぱすや スタイル
-   層構成: 1. デザイントークン / 2. ベース / 3. レイアウト /
-           4. コンポーネント / 5. ページ固有 / 6. モーション配慮
+   🎨 ぱすや スタイル
+   層構成: デザイントークン / ベース / レイアウト /
+           コンポーネント / ページ固有 / モーション配慮
    ============================================================ */
 
-/* ===== 1. デザイントークン ===== */
+/* ===== 🎨 デザイントークン ===== */
 :root {
   --bg: #0a0f1c;
   --panel: #111a2c;
@@ -27,7 +27,7 @@
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  /* ライトでは文字色として使うアクセントを濃くし、コントラスト 4.5:1 以上を確保する */
+  /* 🎨 ライトでは文字色として使うアクセントを濃くし、コントラスト 4.5:1 以上を確保する */
   --bg: #f3f5fa;
   --panel: #ffffff;
   --panel-2: #edf1f8;
@@ -44,7 +44,7 @@
   color-scheme: light;
 }
 
-/* ===== 2. ベース ===== */
+/* ===== 🧱 ベース ===== */
 * {
   box-sizing: border-box;
 }
@@ -107,7 +107,7 @@ code {
   top: 0;
 }
 
-/* ===== 3. レイアウト ===== */
+/* ===== 📐 レイアウト ===== */
 .wrap {
   max-width: var(--wrap);
   margin: 0 auto;
@@ -121,8 +121,8 @@ main {
   padding-bottom: 8px;
 }
 
-/* ===== 4. コンポーネント ===== */
-/* トップバー */
+/* ===== 🧩 コンポーネント ===== */
+/* 🧭 トップバー */
 .topbar {
   position: sticky;
   top: 0;
@@ -172,7 +172,7 @@ main {
   border-color: var(--accent);
 }
 
-/* ヘッダー */
+/* 🌟 ヘッダー */
 .hero {
   padding: 30px 18px 4px;
 }
@@ -209,7 +209,7 @@ main {
   color: var(--accent-2);
 }
 
-/* カード */
+/* 🗂️ カード */
 .card {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -241,7 +241,7 @@ main {
   margin-bottom: 0;
 }
 
-/* 設定フォーム */
+/* 📝 設定フォーム */
 .length-row,
 .count-row {
   display: flex;
@@ -334,7 +334,7 @@ main {
   margin: 0;
 }
 
-/* ボタン */
+/* 🔘 ボタン */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -373,7 +373,7 @@ main {
   box-shadow: var(--shadow);
 }
 
-/* 生成結果 */
+/* 🔑 生成結果 */
 .result-list {
   list-style: none;
   margin: 0;
@@ -409,7 +409,7 @@ main {
   font-size: 0.92rem;
 }
 
-/* フッター（ブランド＋説明＋ナビ） */
+/* 📌 フッター（ブランド＋説明＋ナビ） */
 .site-footer {
   color: var(--muted);
   font-size: 0.85rem;
@@ -443,7 +443,7 @@ main {
   color: var(--accent);
 }
 
-/* ===== 5. ページ固有（トップ） ===== */
+/* ===== 🏠 ページ固有（トップ） ===== */
 .page-home .card {
   scroll-margin-top: 70px;
 }
@@ -451,7 +451,7 @@ main {
   scroll-margin-top: 70px;
 }
 
-/* ===== 6. モーション配慮 ===== */
+/* ===== 🎬 モーション配慮 ===== */
 @media (prefers-reduced-motion: reduce) {
   .btn {
     transition: none;
