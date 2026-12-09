@@ -1,28 +1,22 @@
-// ==========================================
-// 📦 ぱすや Service Worker
-// 殻（HTML・CSS・JS・アイコン）をキャッシュし、オフラインでも動くようにする。
-// ==========================================
+// 📦 ぱすや Service Worker（Next.js 版）
+// 静的書き出しの殻をキャッシュし、オフラインでも動くようにする。
+// キャッシュ名は Next.js 化に合わせて pasuya-next-v1 に刷新した（旧 pasuya-v1 は activate で削除される）。
 
-const CACHE_NAME = "pasuya-v1";
+const CACHE_NAME = "pasuya-next-v1";
 const CORE = [
   "./",
   "./index.html",
-  "./style.css",
-  "./js/password-core.js",
-  "./app.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
 
-// 📥 インストール時に殻をキャッシュする
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
   );
 });
 
-// 🧹 古いキャッシュを削除する
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -31,7 +25,6 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// 🌐 キャッシュ優先で応答し、取得した分はキャッシュへ保存する
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;

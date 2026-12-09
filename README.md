@@ -1,13 +1,13 @@
 # ぱすや｜パスワード生成
 
-暗号学的に安全な乱数を使ってパスワードを生成する、静的Webサイトです。ビルド不要で、ブラウザだけで動作します。
+暗号学的に安全な乱数を使ってパスワードを生成する、静的Webサイトです。ブラウザだけで動作します。
 
 | 項目 | 内容 |
 |---|---|
 | バージョン | 1.0.0 |
 | 状態 | 公開中 |
 | 稼働先 | [pasuya.vercel.app](https://pasuya.vercel.app) |
-| 実装 | HTML / CSS / JavaScript（素の、外部リソース不使用）＋ Windows 版（.NET 8 / WinForms） |
+| 実装 | Next.js（App Router）/ TypeScript（静的書き出し）＋ Windows 版（.NET 8 / WinForms） |
 | 更新履歴 | [CHANGELOG.md](CHANGELOG.md) |
 
 ## 📖 概要
@@ -50,9 +50,10 @@
 
 ## 📋 技術メモ
 
-- 素の HTML / CSS / JavaScript のみ。外部リソース・ライブラリ不使用、フォントはシステムの日本語フォントスタック（パスワード表示は等幅フォントスタック）。
-- 生成ロジックは DOM に依存しない `js/password-core.js` に分離し、`tests/` の単体テスト（`npm test`、Node 標準のテストランナー）で検証します。
-- Service Worker（sw.js）が同一オリジンの GET をキャッシュします（キャッシュ名: pasuya-v1）。キャッシュされるのはアプリ本体のファイルのみで、生成したパスワードはキャッシュされません。
+- Next.js で静的書き出しした静的サイト。外部リソース不使用、フォントはシステムの日本語フォントスタック（パスワード表示は等幅フォントスタック）。
+- 生成ロジックは DOM に依存しない `lib/password-core.ts` に分離し、`tests/` の単体テスト（`npm test`、vitest）で検証します。
+- Service Worker（public/sw.js）が同一オリジンの GET をキャッシュします（キャッシュ名: pasuya-next-v1）。キャッシュされるのはアプリ本体のファイルのみで、生成したパスワードはキャッシュされません。
+- Next.js 化の共通テンプレと移植手順は [TEMPLATE.md](TEMPLATE.md) に記録しています（mabu-works 横断の量産用）。
 
 ### 安全性・プライバシー
 

@@ -4,6 +4,10 @@
 
 ## v1.0.0（2026-11-28）
 
+### 変更（2026-12-02 追記）
+
+- Web 版を素の HTML / CSS / JavaScript から Next.js（App Router + TypeScript、静的書き出し）へ移行した。機能・仕様・画面は同一（パリティと判断記録は DESIGN.md の判断記録8、共通テンプレは TEMPLATE.md）。Service Worker のキャッシュ名を `pasuya-next-v1` に変更した。
+
 ### 追加
 
 - 単体テスト（`tests/`）と CI のテストステップを追加。生成ロジックを DOM 非依存の `js/password-core.js` に分離し、文字セットの内容・棄却サンプリング・生成の不変条件・エントロピーと強さラベルの境界をテストで固定した。

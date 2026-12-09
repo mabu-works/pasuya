@@ -4,13 +4,13 @@
 
 ## 構成
 
-- Web 版: 素の HTML / CSS / JavaScript（ビルドなし、外部リソース不使用）＋ PWA
-  - `index.html` / `style.css` — 画面とスタイル
-  - `js/password-core.js` — DOM に依存しない生成ロジック（文字セット・乱数・生成・エントロピー）
-  - `app.js` — DOM 配線とテーマ切り替え
-  - `sw.js` / `manifest.webmanifest` / `icons/` — PWA
+- Web 版: Next.js（App Router）/ TypeScript、静的書き出し（`output: "export"`、外部リソース不使用）＋ PWA（2026-12-02 にバニラ版から移行。判断記録8）
+  - `app/page.tsx` / `app/layout.tsx` / `app/globals.css` — 画面とスタイル（CSS はバニラ版の `style.css` をそのまま移植）
+  - `lib/password-core.ts` — DOM に依存しない生成ロジック（文字セット・乱数・生成・エントロピー）
+  - `components/PasswordGenerator.tsx` — UI とテーマ切り替え（Client Component）
+  - `public/sw.js` / `public/manifest.webmanifest` / `public/icons/` — PWA
 - Windows 版: `windows/`（.NET 8 / WinForms、単一ファイル `Program.cs`）
-- テスト: `tests/password-core.test.js`（Node 標準のテストランナー、依存なし）
+- テスト: `tests/password-core.test.ts` / `tests/theme.test.ts`（vitest）
 
 ## 仕様の要点
 
@@ -40,12 +40,12 @@
 ### 保存とプライバシー
 
 - 生成したパスワードと設定は、サーバー送信・ストレージ保存を一切しない。履歴機能もない。
-- 唯一の例外はテーマ選択で、`localStorage` の `pasuya-theme` キー（`light` / `dark`）だけを保存する。初期表示はダークで、`index.html` 先頭のインラインスクリプトが描画前に保存済みテーマを適用する。
+- 唯一の例外はテーマ選択で、`localStorage` の `pasuya-theme` キー（`light` / `dark`）だけを保存する。初期表示はダークで、`app/layout.tsx` の初期化スクリプトが描画前に保存済みテーマを適用する。
 
 ### PWA
 
-- manifest：名前「ぱすや｜パスワード生成」、短縮名「ぱすや」、背景色・テーマ色 `#0a0f1c`、`display: standalone`、`start_url: ./index.html`、アイコン 192 / 512。
-- Service Worker：殻（`./`、`index.html`、`style.css`、`js/password-core.js`、`app.js`、`manifest.webmanifest`、アイコン2点）をインストール時にキャッシュし、同一オリジンの GET はキャッシュ優先（なければ取得してキャッシュに追加）。有効化時に旧キャッシュを削除する。キャッシュ名は `pasuya-v1`。
+- manifest：名前「ぱすや｜パスワード生成」、短縮名「ぱすや」、背景色・テーマ色 `#0a0f1c`、`display: standalone`、`start_url: ./`（Next.js 化で変更。判断記録8）、アイコン 192 / 512。
+- Service Worker：殻（`./`、`index.html`、`manifest.webmanifest`、アイコン2点）をインストール時にキャッシュし、`_next` 配下を含む同一オリジンの GET はキャッシュ優先（なければ取得してキャッシュに追加）。有効化時に旧キャッシュを削除する。キャッシュ名は `pasuya-next-v1`（Next.js 化で刷新）。
 
 ## パリティ一覧（旧実装との対応）
 
@@ -72,6 +72,7 @@
 5. **テストと CI を追加した。** 旧リポジトリにはテストがなかった。文字セットの内容、棄却サンプリング、生成の不変条件（長さ・プール内文字・各文字種の含有・除外文字の不在）、エントロピーとラベルの境界をテストで固定した。CI は旧来の構文チェック・JSON 検証・index.html 存在確認に、`workflow_dispatch` と単体テストのステップを追加した。
 6. **開発手順を統一した（2026-11-28）。** Issue → ブランチ → PR → CI → Rebase and merge の統一フローを採用し、テンプレートと CONTRIBUTING.md を配置した。
 7. **README のテーマ説明を実態に合わせた。** 旧 README の「ダークモード対応（prefers-color-scheme）」は実装（手動トグル＋`data-theme`）と合っていなかったため、「テーマ切り替え（ダーク／ライト）」と記載した。挙動自体は変更していない。
+8. **Web 版を Next.js 化した（2026-12-02）。** mabu-works サービス群の Next.js 統一のパイロットとして、素の HTML / CSS / JavaScript から Next.js（App Router + TypeScript、静的書き出し）へ移行した。機能・仕様・画面・文言はバニラ版と同一で、生成ロジックは `lib/password-core.ts` へ型付け移植し、テストの期待値は変えていない。移行に伴う差分は次の3点のみ:（a）SW キャッシュ名を `pasuya-next-v1` に刷新、（b）manifest の `start_url` を `./index.html` から `./` へ変更、（c）長さの数値入力でも即時に再生成する（スライダーと挙動を統一）。`vercel.json` には `"framework": "nextjs"` を明記した（使い回しプロジェクトの preset が Other のままだと全ルート 404 になるため。mabu / bosai の教訓）。共通テンプレと量産手順は TEMPLATE.md に記録した。バニラ版はローカルに `pasuya-vanilla-backup-20261202` として保全した。プレビューは別プロジェクト `pasuya-preview` で確認し、ユーザーの承認後に本番を切り替えた。
 
 ### 落としたもの
 
