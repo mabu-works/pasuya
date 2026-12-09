@@ -19,30 +19,28 @@ try {
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<!-- 🧭 トップバー -->
-<nav class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#top">ぱすや</a>
-    <span class="topbar-links">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
-    </span>
-  </div>
-</nav>
+<body class="page-home">
+<a class="skip-link" href="#main">本文へスキップ</a>
 
-<!-- 🏠 ヘッダー -->
-<header class="site-header" id="top">
-  <div class="wrap">
+<header class="site-header">
+  <nav class="topbar" aria-label="サイト">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">ぱすや</a>
+      <span class="topbar-links">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え"></button>
+      </span>
+    </div>
+  </nav>
+  <div class="wrap hero" id="top">
     <h1>ぱすや</h1>
     <p class="tagline">パスワード生成</p>
     <p class="privacy-note">生成したパスワードは<strong>どこにも保存・送信されません</strong>。履歴も残しません。すべての処理はこの端末のブラウザ内だけで行われます。</p>
   </div>
 </header>
 
-<!-- 📄 メイン -->
-<main class="wrap">
-  <section class="card">
-    <h2>設定</h2>
+<main class="wrap" id="main">
+  <section class="card" aria-labelledby="settings-title">
+    <h2 id="settings-title">設定</h2>
 
     <div class="length-row">
       <label for="lengthRange">長さ</label>
@@ -84,35 +82,37 @@ try {
     </div>
   </section>
 
-  <section class="card">
-    <h2>生成結果</h2>
+  <section class="card" aria-labelledby="result-title">
+    <h2 id="result-title">生成結果</h2>
     <ul id="resultList" class="result-list"></ul>
     <p id="emptyMsg" class="note">文字の種類を1つ以上選んでください。</p>
     <p id="copyMsg" class="note" aria-live="polite"></p>
     <p class="note">各候補の「コピー」ボタンでクリップボードにコピーできます。ページを閉じたり再読み込みしたりすると、表示中のパスワードは消えます（保存されません）。</p>
   </section>
 
-  <section class="card">
-    <h2>安全性について</h2>
+  <section class="card" aria-labelledby="safety-title">
+    <h2 id="safety-title">安全性について</h2>
     <p>乱数にはブラウザの暗号学的乱数 <code>crypto.getRandomValues</code> のみを使い、偏りが出ないよう棄却サンプリング（rejection sampling）で文字を選んでいます。<code>Math.random</code> は使っていません。</p>
     <p>選択した文字種が複数ある場合、長さが許す限り、各文字種から最低1文字ずつ含めるように生成します。</p>
     <p>生成したパスワード・設定はサーバーへ送信されず、<code>localStorage</code> 等にも保存されません。履歴機能はありません。</p>
   </section>
 </main>
 
-<!-- 📎 フッター -->
-<footer class="site-footer wrap">
-  <p>ぱすや — 何も保存・送信しません。履歴も残しません。</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand">ぱすや</p>
+    <p>ぱすや — 何も保存・送信しません。履歴も残しません。</p>
+    <nav class="footer-nav" aria-label="フッターナビゲーション">
+      <a href="#settings-title">設定</a>
+      <a href="#result-title">生成結果</a>
+      <a href="#safety-title">安全性について</a>
+    </nav>
+    <p>© <span id="currentYear">2026</span> ぱすや</p>
+  </div>
 </footer>
 
 <script src="js/password-core.js"></script>
+<script src="common.js"></script>
 <script src="app.js"></script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-  });
-}
-</script>
 </body>
 </html>

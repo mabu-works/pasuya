@@ -3,12 +3,13 @@
 // 殻（HTML・CSS・JS・アイコン）をキャッシュし、オフラインでも動くようにする。
 // ==========================================
 
-const CACHE_NAME = "pasuya-v1";
+const CACHE_NAME = "pasuya-v2";
 const CORE = [
   "./",
   "./index.html",
   "./style.css",
   "./js/password-core.js",
+  "./common.js",
   "./app.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
